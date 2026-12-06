@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <link rel="manifest" href="manifest.json">
+    <meta name="theme-color" content="#ff4d6d">
+    <link rel="apple-touch-icon" href="icons/icon-192x192.png">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, minimum-scale=1, user-scalable=no">
+    <title>Librito Love 💗</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Chewy&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="lock.css">
+    <link rel="stylesheet" href="letter.css">
+</head>
+<body>
+
+<!-- ══ AUDIO ══ -->
+<audio id="bg-music" loop>
+    <source src="musica.mp3" type="audio/mpeg">
+</audio>
+
+<!-- ══ CANDADO ══ -->
+<div id="lock-screen">
+    <p class="lock-title">Ingrese la fecha correcta...</p>
+
+    <div class="lock-wrap" id="lockWrap">
+        <img class="lock-img" src="candado.png" alt="Candado en forma de corazón" draggable="false">
+
+        <!-- Ruedas: DD / MM / AA -->
+        <div class="dials">
+            <div class="dial-pill">
+                <button class="dial-btn" id="up0" aria-label="Subir día">▲</button>
+                <div class="dial-display" id="d0">01</div>
+                <button class="dial-btn" id="dn0" aria-label="Bajar día">▼</button>
+            </div>
+            <div class="dial-pill">
+                <button class="dial-btn" id="up1" aria-label="Subir mes">▲</button>
+                <div class="dial-display" id="d1">01</div>
+                <button class="dial-btn" id="dn1" aria-label="Bajar mes">▼</button>
+            </div>
+            <div class="dial-pill">
+                <button class="dial-btn" id="up2" aria-label="Subir año">▲</button>
+                <div class="dial-display" id="d2">25</div>
+                <button class="dial-btn" id="dn2" aria-label="Bajar año">▼</button>
+            </div>
+        </div>
+    </div>
+
+    <p class="lock-hint">Pista: La fecha en que nos conocimos (DD/MM/AA)</p>
+    <p class="lock-error" id="lockError">💔 Fecha incorrecta. Intente de nuevo.</p>
+    <button class="unlock-btn" id="unlockBtn">Abrir 💖</button>
+</div>
+
+<!-- ══ ESCENA (video + libro + carta) — todo esto se arruga al cerrar ══ -->
+<div id="scene">
+
+<!-- ══ VIDEO FONDO ══ -->
+<video id="background-video" autoplay loop muted playsinline
+       disablePictureInPicture controlsList="nodownload nofullscreen noremoteplayback">
+    <source src="video.mp4" type="video/mp4">
+</video>
+
+<!-- ══ LIBRO ══ -->
+<div id="book" style="display:none;">
+    <div class="spiral-top"></div>
+
+    <div class="page" id="page-1">
+        <div class="page-inner">
+            <h1>Para el Amor de mi Vida</h1>
+            <p>He creado esta pequeña historia para recordarle cuánto la amo... 💖</p>
+            <img src="f1.png" alt="Portada" class="page-img img-bottom">
+        </div>
+        <button class="next-btn">Abrir &rarr;</button>
+    </div>
+
+    <div class="page" id="page-2">
+        <div class="page-inner">
+            <img src="f2.png" alt="Comienzo" class="page-img img-top">
+            <h2>Nuestro Comienzo ✨</h2>
+            <p>Cada día que pasa, mi amor por usted crece. Es la casualidad más bonita que me ha pasado en la vida.</p>
+        </div>
+        <button class="prev-btn">&larr; Anterior</button>
+        <button class="next-btn">Siguiente &rarr;</button>
+    </div>
+
+    <div class="page" id="page-3">
+        <div class="page-inner">
+            <h2>Lo que Amo de usted 🥰</h2>
+            <p>Amo su sonrisa, su inteligencia, su lealtad y la bondad de su corazón. Hace que mi mundo sea un lugar mejor solo con existir.</p>
+            <img src="f3.png" alt="Amor" class="page-img img-bottom">
+        </div>
+        <button class="prev-btn">&larr; Anterior</button>
+        <button class="next-btn">Siguiente &rarr;</button>
+    </div>
+
+    <div class="page" id="page-4">
+        <div class="page-inner">
+            <h2>Mis Momentos Favoritos 🌸</h2>
+            <img src="f4.gif" alt="Momentos" class="page-img img-mid">
+            <p>Desde las risas hasta los silencios, cada instante, aún en la distancia es un tesoro que guardo en mi corazón.</p>
+        </div>
+        <button class="prev-btn">&larr; Anterior</button>
+        <button class="next-btn">Siguiente &rarr;</button>
+    </div>
+
+    <div class="page" id="page-5">
+        <div class="page-inner">
+            <img src="f5.png" alt="Promesas" class="page-img img-top">
+            <h2>Promesas 🤍</h2>
+            <p>Le prometo estar aquí, en los días buenos y en los difíciles. Prometo hacerla reír, escucharla y amarla cada día más.</p>
+        </div>
+        <button class="prev-btn">&larr; Anterior</button>
+        <button class="next-btn">Siguiente &rarr;</button>
+    </div>
+
+    <div class="page" id="page-6">
+        <div class="page-inner">
+            <h2>El Futuro Juntos 🌅</h2>
+            <img src="f6.gif" alt="Futuro" class="page-img img-mid">
+            <p>Me emociona pensar en todo lo que nos falta vivir. Cada aventura será más bonita porque estará usted a mi lado.</p>
+        </div>
+        <button class="prev-btn">&larr; Anterior</button>
+        <button class="next-btn">Siguiente &rarr;</button>
+    </div>
+
+    <div class="page" id="page-7">
+        <div class="page-inner">
+            <h2>Gracias por Existir 💫</h2>
+            <p>Gracias por llegar a mi vida. Gracias por quedarse. Gracias por ser exactamente como es. La amo más de lo que las palabras pueden decir.</p>
+            <img src="f7.png" alt="Gracias" class="page-img img-bottom">
+        </div>
+        <button class="prev-btn">&larr; Anterior</button>
+        <button class="next-btn">Siguiente &rarr;</button>
+    </div>
+
+    <div class="page" id="page-8">
+        <div class="page-inner">
+            <img src="f8.jpg" alt="Recuerdos" class="page-img img-top">
+            <h2>La Distancia no nos Detiene 🌍</h2>
+            <p>Aunque los kilómetros nos separan, cada mensaje, cada audio y cada "buenas noches" me recuerda que el amor verdadero no necesita cercanía para ser real.</p>
+        </div>
+        <button class="prev-btn">&larr; Anterior</button>
+        <button class="next-btn">Siguiente &rarr;</button>
+    </div>
+
+    <div class="page" id="page-9">
+        <div class="page-inner">
+            <h2>Lo que me ofrece 🌷</h2>
+            <img src="f9.png" alt="Lo que me das" class="page-img img-mid">
+            <p>Me da paz, me da alegría, me da un hogar en su corazón. Con usted aprendí amar hasta el más allá.</p>
+        </div>
+        <button class="prev-btn">&larr; Anterior</button>
+        <button class="next-btn">Siguiente &rarr;</button>
+    </div>
+
+    <div class="page" id="page-10">
+        <div class="page-inner">
+            <h2>Mi Lugar Favorito 🏠</h2>
+            <p>Mi lugar favorito en el mundo no es un sitio, es usted. Y quiero, estar siempre con usted.</p>
+            <img src="f10.gif" alt="Mi lugar" class="page-img img-bottom">
+        </div>
+        <button class="prev-btn">&larr; Anterior</button>
+        <button class="next-btn">Siguiente &rarr;</button>
+    </div>
+
+    <div class="page" id="page-11">
+        <div class="page-inner">
+            <h1>Con usted lo Quiero Todo 🌟</h1>
+            <p>Los sueños que tengo ahora incluyen su nombre. El futuro que imagino, lo imagino juntos. Solo con usted.</p>
+            <img src="f11.png" alt="Final" class="page-img img-bottom">
+        </div>
+        <button class="prev-btn">&larr; Anterior</button>
+        <button class="next-btn">Siguiente &rarr;</button>
+    </div>
+
+    <div class="page" id="page-12">
+        <div class="page-inner">
+            <h2>Siempre de la Mano 🐥</h2>
+            <img src="f12.png" alt="Juntos" class="page-img img-mid">
+            <p>Con usted aprendí que los mejores caminos se recorren de la mano. Donde sea que vaya, quiero ser quien camine a su lado.</p>
+        </div>
+        <button class="prev-btn">&larr; Anterior</button>
+        <button class="next-btn">Siguiente &rarr;</button>
+    </div>
+
+    <div class="page" id="page-13">
+        <div class="page-inner">
+            <img src="f13.png" alt="Para usted" class="page-img img-top">
+            <h2>Esto es para Usted 🌷</h2>
+            <p>Si pudiera, le regalaría todas las flores del mundo. Mientras tanto, le entrego mi cariño sincero, hoy y todos los días.</p>
+        </div>
+        <button class="prev-btn">&larr; Anterior</button>
+        <button class="next-btn">Siguiente &rarr;</button>
+    </div>
+
+    <div class="page" id="page-14">
+        <div class="page-inner">
+            <h2>Lo que Siento por Usted 🌼</h2>
+            <p>Hay cosas que se sienten tan grandes que las palabras se quedan cortas. Lo único que sé decir es que la amo con todo mi corazón.</p>
+            <img src="f14.png" alt="Te amo" class="page-img img-bottom">
+        </div>
+        <button class="prev-btn">&larr; Anterior</button>
+        <button class="next-btn">Siguiente &rarr;</button>
+    </div>
+
+    <div class="page" id="page-15">
+        <div class="page-inner">
+            <h2>Con Usted soy Feliz 😄</h2>
+            <img src="f15.png" alt="Felicidad" class="page-img img-mid">
+            <p>Con usted hasta los momentos más simples se vuelven los más divertidos. Su risa es mi sonido favorito en todo el mundo.</p>
+        </div>
+        <button class="prev-btn">&larr; Anterior</button>
+        <button class="next-btn">Siguiente &rarr;</button>
+    </div>
+
+    <div class="page" id="page-16">
+        <div class="page-inner">
+            <img src="f16.gif" alt="Un beso" class="page-img img-top">
+            <h2>Un Beso para Usted 😘</h2>
+            <p>Reciba este beso con todo mi cariño, y sepa que mi corazón siempre encuentra el camino hacia usted.</p>
+        </div>
+        <button class="prev-btn">&larr; Anterior</button>
+        <button class="next-btn">Siguiente &rarr;</button>
+    </div>
+</div>
+
+<!-- ══ CARTA FINAL ══ -->
+<div id="letter" aria-hidden="true">
+    <div class="letter-sheet">
+        <div class="letter-card" id="letterCard">
+            <div class="letter-seal">💌</div>
+            <h2>Una carta para usted</h2>
+
+            <img class="letter-gif" src="f17.gif" alt="Carta" draggable="false" onerror="this.classList.add('missing')">
+
+            <p>Mi amor,</p>
+            <p>Si llegó hasta aquí, quiero que sepa que cada página de este librito fue hecha pensando en usted mami. No existen palabras suficientes para agradecerle por todo lo que ha llegado a ser en mi vida: mi calma en los días difíciles, mi risa favorita y mi lugar seguro.</p>
+            <p>Aunque a veces la distancia pese, quiero que recuerde que mi corazón siempre encuentra el camino hacia usted. Gracias por su paciencia, por sus palabras que me abrazan desde lejos y por creer en nosotros incluso cuando todo parece estar lejos.</p>
+            <p>Prometo seguir eligiéndola cada día, cuidarla, apoyarla en sus sueños y construir juntos todo lo que nos imaginamos. Usted es lo más bonito que me ha pasado, y no hay nada que quiera más que seguir escribiendo nuestra historia a su lado.</p>
+            <p>Gracias por existir, gracias por quedarse. La amo mi cachetona linda, hoy y siempre. 💗</p>
+            <p class="letter-sign">De su niño lindo, con todo mi amor</p>
+
+            <button class="close-btn" id="closeLetter">Cerrar</button>
+        </div>
+        <div class="letter-fade" id="letterFade"><span>⌄</span></div>
+    </div>
+</div>
+
+<!-- efecto de arrugado (se activa al cerrar) -->
+<div id="crumple-fx"></div>
+
+</div><!-- /scene -->
+
+<!-- ══ SCRIPTS ══ -->
+<script src="register-sw.js"></script>
+<script src="script.js"></script>
+<script src="lock.js"></script>
+<script src="letter.js"></script>
+</body>
+</html>

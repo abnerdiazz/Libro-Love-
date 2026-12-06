@@ -1,0 +1,160 @@
+/* ══ Pantalla del candado ══ */
+    /* ══════════════════════════════
+       PANTALLA CANDADO
+    ══════════════════════════════ */
+    #lock-screen {
+        position: fixed; inset: 0;
+        width: 100%; height: 100%;
+        background: linear-gradient(135deg, #fff0f5 0%, #fce4ec 40%, #ffd6ea 70%, #ffb3d1 100%);
+        background-size: 300% 300%;
+        animation: gradientFlow 10s ease infinite;
+        display: flex; flex-direction: column;
+        justify-content: center; align-items: center;
+        z-index: 9999; padding: 20px; overflow: hidden;
+    }
+    #lock-screen.hide { animation: lockHide 0.65s ease forwards; }
+
+    @keyframes lockHide {
+        0%   { opacity:1; transform:scale(1); }
+        55%  { opacity:1; transform:scale(1.05); }
+        100% { opacity:0; transform:scale(0.9); pointer-events:none; }
+    }
+    @keyframes gradientFlow {
+        0%,100% { background-position: 0% 50%; }
+        50%      { background-position: 100% 50%; }
+    }
+    @keyframes fadeDown {
+        from { opacity:0; transform:translateY(-18px); }
+        to   { opacity:1; transform:translateY(0); }
+    }
+    @keyframes fadeUp {
+        from { opacity:0; transform:translateY(18px); }
+        to   { opacity:1; transform:translateY(0); }
+    }
+
+    /* título */
+    .lock-title {
+        font-family: 'Chewy', 'Dancing Script', cursive;
+        font-size: clamp(1.8rem, 7vw, 2.6rem);
+        color: #e91e63;
+        margin-bottom: 6px;
+        text-align: center;
+        text-shadow: 0 3px 12px rgba(233,30,99,0.28);
+        animation: fadeDown 0.6s ease both;
+    }
+
+    /* ── CANDADO WRAP ── */
+    .lock-wrap {
+        --w: min(330px, 80vw, 52vh);
+        position: relative;
+        width: var(--w);
+        animation: fadeUp 0.7s ease 0.1s both;
+    }
+    .lock-wrap.shake { animation: shake 0.45s ease; }
+    @keyframes shake {
+        0%,100% { transform:translateX(0); }
+        15%     { transform:translateX(-12px); }
+        35%     { transform:translateX(12px); }
+        55%     { transform:translateX(-8px); }
+        75%     { transform:translateX(8px); }
+        90%     { transform:translateX(-4px); }
+    }
+    .lock-wrap.open-anim { animation: openLock 0.55s ease forwards; }
+    @keyframes openLock {
+        0%   { transform:scale(1); opacity:1; }
+        50%  { transform:scale(1.12) rotate(-4deg); }
+        100% { transform:scale(0) rotate(10deg); opacity:0; }
+    }
+
+    /* imagen del candado */
+    .lock-img {
+        width: 100%; display: block;
+        pointer-events: none;
+        -webkit-user-drag: none;
+        filter: drop-shadow(0 14px 22px rgba(233,30,99,0.25));
+    }
+
+    /* ── RUEDAS DE DÍGITOS (3 pastillas: DD · MM · AA) ── */
+    .dials {
+        position: absolute;
+        top: 58%; left: 50%;
+        transform: translate(-50%, -50%);
+        display: flex; gap: calc(var(--w) * 0.035); align-items: center;
+    }
+
+    .dial-pill {
+        display: flex; flex-direction: column; align-items: center;
+        gap: calc(var(--w) * 0.022);
+        background: rgba(255,255,255,0.38);
+        border-radius: calc(var(--w) * 0.06);
+        padding: calc(var(--w) * 0.03) calc(var(--w) * 0.022);
+        border: 1.5px solid rgba(255,255,255,0.45);
+        box-shadow: 0 3px 10px rgba(194,24,91,0.18), inset 0 1px 2px rgba(255,255,255,0.5);
+    }
+
+    .dial-btn {
+        width: calc(var(--w) * 0.075); height: calc(var(--w) * 0.075);
+        min-width: 24px; min-height: 24px;
+        background: linear-gradient(145deg, #f48fb1, #e91e63);
+        border: none; border-radius: 50%;
+        cursor: pointer; color: white;
+        font-size: calc(var(--w) * 0.035); line-height: 1;
+        display: flex; align-items: center; justify-content: center;
+        box-shadow: 0 2px 6px rgba(194,24,91,0.35), inset 0 1px 1px rgba(255,255,255,0.5);
+        transition: transform 0.1s;
+        touch-action: manipulation;
+    }
+    .dial-btn:active { transform: scale(0.86); }
+
+    .dial-display {
+        width: calc(var(--w) * 0.115); height: calc(var(--w) * 0.085);
+        min-width: 36px; min-height: 28px;
+        background: white;
+        border-radius: 8px;
+        display: flex; align-items: center; justify-content: center;
+        font-size: calc(var(--w) * 0.058); font-weight: 700; color: #e91e63;
+        border: 2px solid #e91e63;
+        font-family: Arial, Helvetica, sans-serif;
+    }
+    .dial-display.spin { animation: spinD 0.18s ease; }
+    @keyframes spinD {
+        0%   { transform:scaleY(1); }
+        45%  { transform:scaleY(0); }
+        100% { transform:scaleY(1); }
+    }
+
+    /* pista y error */
+    .lock-hint {
+        margin-top: 12px;
+        font-size: clamp(0.8rem, 3.2vw, 0.95rem);
+        color: #ad1457; text-align: center;
+        font-family: 'Chewy', 'Georgia', serif;
+        animation: fadeUp 0.85s ease 0.3s both;
+        padding: 0 16px;
+    }
+    .lock-error {
+        margin-top: 6px; font-size: 0.84rem;
+        color: #b71c1c; text-align: center;
+        min-height: 18px; font-family: 'Georgia', serif;
+        opacity: 0; transition: opacity 0.3s;
+    }
+    .lock-error.visible { opacity: 1; }
+
+    /* botón */
+    .unlock-btn {
+        margin-top: 14px;
+        background: linear-gradient(135deg, #c2185b, #e91e8c);
+        color: white; border: none;
+        padding: 13px 38px; border-radius: 30px;
+        font-family: 'Dancing Script', cursive;
+        font-size: 1.3rem; cursor: pointer;
+        box-shadow: 0 5px 20px rgba(194,24,91,0.4);
+        transition: transform 0.15s, box-shadow 0.15s;
+        touch-action: manipulation;
+        animation: fadeUp 0.9s ease 0.4s both;
+        -webkit-user-select: none; user-select: none;
+    }
+    .unlock-btn:active { transform: scale(0.96); box-shadow: 0 2px 10px rgba(194,24,91,0.3); }
+
+/* mientras la carta se arruga, el candado espera debajo */
+#lock-screen.underlay { z-index: 0; pointer-events: none; }
